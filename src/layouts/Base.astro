@@ -22,11 +22,11 @@ interface Props {
 const { title, description, nav = [], math = false, image, noindex = false } = Astro.props;
 
 const affiliation = [profile.department?.name, profile.institution?.name].filter(Boolean).join(", ");
-const summary = [profile.position, profile.field && `in ${profile.field}`, affiliation && `at ${affiliation}`]
+const summary = [profile.position, profile.field && `in ${profile.field}`, affiliation && `at the ${affiliation}`]
   .filter(Boolean)
   .join(" ");
 const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.position}${profile.institution ? `, ${profile.institution.name}` : ""}`;
-const pageDescription = description ?? `${profile.name} is a ${summary.charAt(0).toLowerCase()}${summary.slice(1)}.`;
+const pageDescription = description ?? `${profile.name}, ${summary}.`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = image ?? new URL("/og.png", Astro.site).href;
 
