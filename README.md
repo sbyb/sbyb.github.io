@@ -39,6 +39,13 @@ example at the top.
 You can edit these files directly on GitHub. The site redeploys a minute or two
 after you commit.
 
+## CV
+
+The CV is served at <https://sbyb.github.io/cv.pdf> (`public/cv.pdf`). It is not
+linked from the site, and `robots.txt` keeps it out of search results. Its source
+is `cv/cv.html`: after `npm install`, open it in Chrome, choose Print → Save as
+PDF (A4, default margins), and save it over `public/cv.pdf`.
+
 ## Working locally
 
 Requires Node.js 22.12 or newer.
