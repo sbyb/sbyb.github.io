@@ -8,12 +8,12 @@
        B.Tech. in Computer Science from ...".
 -->
 
+I am interested in AI safety and in the intersection of AI and biology.
 I am a third-year PhD student at the [School of Technology and Computer Science](https://www.tcs.tifr.res.in/)
 of the [Tata Institute of Fundamental Research](https://www.tifr.res.in/) (TIFR) in Mumbai,
 where I am advised by [Ramprasad Saptharishi](https://www.tcs.tifr.res.in/~ramprasad/).
-I previously worked in complexity theory, and I am now interested in AI safety
-and in the intersection of AI and biology.
 
+I previously worked in complexity theory.
 Before starting my PhD, I spent a year working with [Sandeep Sen](https://www.cse.iitd.ac.in/~ssen/).
 Prior to that, I received my B.Math. and M.Math. degrees from the
 [Indian Statistical Institute, Bangalore](https://www.isibang.ac.in/).
