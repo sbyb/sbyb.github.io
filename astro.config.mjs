@@ -9,10 +9,10 @@ import sitemap from "@astrojs/sitemap";
 const require = createRequire(import.meta.url);
 
 /**
- * Builds Astro font variants from a Fontsource variable-font package, keeping
- * the full variable axes (e.g. optical size) and only the Latin subsets.
- * @param {string} pkg   e.g. "@fontsource-variable/newsreader"
- * @param {string[]} sheets  e.g. ["opsz.css", "opsz-italic.css"]
+ * Builds Astro font variants from a Fontsource package, keeping only the Latin
+ * subsets.
+ * @param {string} pkg   e.g. "@fontsource/alegreya-sans"
+ * @param {string[]} sheets  e.g. ["400.css", "400-italic.css"]
  */
 function fontsourceVariants(pkg, sheets) {
   const root = dirname(require.resolve(`${pkg}/package.json`));
@@ -21,7 +21,7 @@ function fontsourceVariants(pkg, sheets) {
     const css = readFileSync(join(root, sheet), "utf8");
     for (const [, body] of css.matchAll(/@font-face\s*{([^}]*)}/g)) {
       const file = body.match(/url\(\.\/files\/([^)]+)\)/)?.[1];
-      if (!file || !/-latin-(ext-)?[a-z]+-(normal|italic)\.woff2$/.test(file)) continue;
+      if (!file || !/-latin-(ext-)?[a-z0-9]+-(normal|italic)\.woff2$/.test(file)) continue;
       const weight = body.match(/font-weight:\s*([^;]+);/)?.[1].trim();
       const style = body.match(/font-style:\s*([^;]+);/)?.[1].trim();
       const range = body.match(/unicode-range:\s*([^;]+);/)?.[1].trim();
@@ -73,20 +73,18 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: "Newsreader",
-      cssVariable: "--font-serif",
+      name: "Marcellus",
+      cssVariable: "--font-display",
       fallbacks: ["Georgia", "serif"],
-      options: {
-        variants: fontsourceVariants("@fontsource-variable/newsreader", ["opsz.css", "opsz-italic.css"]),
-      },
+      options: { variants: fontsourceVariants("@fontsource/marcellus", ["400.css"]) },
     },
     {
       provider: fontProviders.local(),
-      name: "Inter",
-      cssVariable: "--font-sans",
+      name: "Alegreya Sans",
+      cssVariable: "--font-text",
       fallbacks: ["system-ui", "sans-serif"],
       options: {
-        variants: fontsourceVariants("@fontsource-variable/inter", ["opsz.css"]),
+        variants: fontsourceVariants("@fontsource/alegreya-sans", ["400.css", "400-italic.css", "500.css", "700.css"]),
       },
     },
   ],

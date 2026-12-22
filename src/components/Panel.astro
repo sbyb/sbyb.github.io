@@ -1,6 +1,8 @@
 ---
+/** The night panel: portrait, name, affiliation and profile links. */
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import Arch from "./Arch.astro";
 import Icon, { type IconName } from "./Icon.astro";
 import { profile } from "../lib/data";
 
@@ -34,28 +36,48 @@ const links = profileLinks.flatMap(([key, label, icon]) => {
 const { department, institution } = profile;
 ---
 
-<section class:list={["hero container", { "hero--photo": photo }]} aria-label="Introduction">
-  <div class="hero__text">
-    <h1 class="hero__name">{profile.name}</h1>
-    <p class="hero__role">
+<header class="panel">
+  {
+    photo && (
+      <Arch>
+        <Image
+          src={photo}
+          alt={`Portrait of ${profile.name}`}
+          widths={[320, 480, 656]}
+          sizes="(max-width: 900px) 15rem, 24rem"
+          quality="high"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </Arch>
+    )
+  }
+  <div class="panel__text">
+    <h1 class="panel__name">{profile.name}</h1>
+    <p class="panel__role">
       {profile.position}{profile.field && <> in {profile.field}</>}
     </p>
     {
       (department || institution) && (
-        <p class="hero__affiliation">
+        <p class="panel__affiliation">
           {department && (department.url ? <a href={department.url}>{department.name}</a> : department.name)}
           {department && institution && <br />}
           {institution && (institution.url ? <a href={institution.url}>{institution.name}</a> : institution.name)}
-          {profile.location && <span class="hero__location">{profile.location}</span>}
+          {profile.location && (
+            <>
+              <br />
+              {profile.location}
+            </>
+          )}
         </p>
       )
     }
     {
       (profile.email || profile.cv || links.length > 0) && (
-        <ul class="hero__links">
+        <ul class="panel__links">
           {profile.email && (
             <li>
-              <a class="button button--primary" href="#contact" data-email={[...profile.email].reverse().join("")}>
+              <a href="#contact" data-email={[...profile.email].reverse().join("")}>
                 <Icon name="mail" />
                 Email
               </a>
@@ -63,7 +85,7 @@ const { department, institution } = profile;
           )}
           {profile.cv && (
             <li>
-              <a class="button" href={profile.cv}>
+              <a href={profile.cv}>
                 <Icon name="cv" />
                 CV
               </a>
@@ -71,7 +93,7 @@ const { department, institution } = profile;
           )}
           {links.map((link) => (
             <li>
-              <a class="button" href={link.href} rel="me">
+              <a href={link.href} rel="me">
                 <Icon name={link.icon} />
                 {link.label}
               </a>
@@ -81,17 +103,4 @@ const { department, institution } = profile;
       )
     }
   </div>
-  {
-    photo && (
-      <Image
-        class="hero__photo"
-        src={photo}
-        alt={`Portrait of ${profile.name}`}
-        widths={[240, 360, 480, 720]}
-        sizes="(max-width: 760px) 8.5rem, 15rem"
-        loading="eager"
-        fetchpriority="high"
-      />
-    )
-  }
-</section>
+</header>

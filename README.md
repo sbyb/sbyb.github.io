@@ -23,9 +23,10 @@ example at the top.
 
 - **Math:** titles, abstracts, news and the bio support LaTeX math, e.g.
   `$\mathsf{AC}^0[p]$`. It is typeset at build time with KaTeX.
-- **Photo:** put a portrait (ideally 4:5 or square, at least 800 px wide) in
-  `src/assets/`, e.g. `src/assets/profile.jpg`, and set `photo: profile.jpg`.
-  It is resized and converted to modern formats automatically.
+- **Photo:** put a portrait (4:5, at least 650 px wide) in `src/assets/`, e.g.
+  `src/assets/profile.jpg`, and set `photo: profile.jpg`. It is shown inside the
+  arch, whose top narrows to a point, so leave some room above the head. It is
+  resized and converted to modern formats automatically.
 - **CV and other files:** anything in `public/` is served as-is. Put your CV at
   `public/cv.pdf` and set `cv: /cv.pdf`; slides can go in `public/slides/`.
 - **Publications:** list your name in `authors` exactly as in `profile.yaml`
@@ -65,14 +66,18 @@ deployment**, set **Source** to **GitHub Actions**.
 
 ## Design
 
-- Typefaces: [Newsreader](https://fonts.google.com/specimen/Newsreader) (text
-  and display, with optical sizing) and [Inter](https://rsms.me/inter/) (labels
-  and UI), both self-hosted and preloaded, with metric-matched fallbacks so the
-  page doesn't jump while fonts load.
-- All colors are CSS variables at the top of `src/styles/global.css`; light and
-  dark mode swap them. Dark mode follows the visitor's system setting, with a
-  toggle that remembers their choice.
-- `public/og.png` is the preview image shown when the site is shared on Slack,
+- The palette comes from the portrait: blue-hour sky and lit sandstone. The panel
+  with the name is always night; the reading side is light or dark. All colors
+  are CSS variables at the top of `src/styles/global.css`. Dark mode follows the
+  visitor's system setting, with a toggle that remembers their choice.
+- The arch around the portrait is drawn in `src/lib/arch.ts`.
+- Typefaces: [Marcellus](https://fonts.google.com/specimen/Marcellus) (name,
+  headings, paper titles) and [Alegreya Sans](https://fonts.google.com/specimen/Alegreya+Sans)
+  (text), both self-hosted and preloaded, with metric-matched fallbacks so the
+  page doesn't jump while fonts load. Newsreader and Inter are dev dependencies
+  used only by the CV.
+- A row of section links appears once there are three or more sections.
+- `public/og.jpg` is the preview image shown when the site is shared on Slack,
   WhatsApp, LinkedIn, etc.
 
 ## Structure
@@ -81,11 +86,11 @@ deployment**, set **Source** to **GitHub Actions**.
 src/
   data/          your content (edit these)
   assets/        your photo
-  components/    Header, Hero, Section, Publication, Icon, Footer
+  components/    Panel, Arch, Section, Publication, ThemeToggle, Icon, Footer
   layouts/       Base.astro (page shell, meta tags, fonts)
-  lib/           content loading/validation, Markdown + math rendering
+  lib/           content loading/validation, Markdown + math rendering, arch shape
   pages/         index.astro (home), 404.astro
-  scripts/       dark mode, BibTeX/abstract toggles, spam-safe email, menu highlighting
+  scripts/       dark mode, BibTeX/abstract toggles, spam-safe email
   styles/        global.css
 public/          files served as-is (favicon, preview image, CV, ...)
 astro.config.mjs site URL, fonts, KaTeX
