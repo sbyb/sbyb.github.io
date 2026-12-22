@@ -2,14 +2,14 @@
 interface Props {
   id: string;
   label: string;
+  /** Keep the heading for screen readers only. */
+  quiet?: boolean;
 }
 
-const { id, label } = Astro.props;
+const { id, label, quiet = false } = Astro.props;
 ---
 
-<section class="section container" id={id} aria-labelledby={`${id}-heading`}>
-  <h2 class="section__label" id={`${id}-heading`}>{label}</h2>
-  <div class="section__body">
-    <slot />
-  </div>
+<section class="section" id={id} aria-labelledby={`${id}-heading`}>
+  <h2 class:list={["section__heading", { "visually-hidden": quiet }]} id={`${id}-heading`}>{label}</h2>
+  <slot />
 </section>

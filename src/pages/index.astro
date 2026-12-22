@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
-import Hero from "../components/Hero.astro";
+import Panel from "../components/Panel.astro";
 import Section from "../components/Section.astro";
 import Publication from "../components/Publication.astro";
 import Icon from "../components/Icon.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Footer from "../components/Footer.astro";
 import { formatMonth, news, profile, publications, publicationsByYear, talks, teaching } from "../lib/data";
 import { block, hasMath, inline } from "../lib/text";
 import bioSource from "../data/bio.md?raw";
@@ -33,143 +35,158 @@ const recentNews = news.slice(0, profile.news_limit);
 const earlierNews = news.slice(profile.news_limit);
 ---
 
-<Base nav={sections.length > 1 ? sections : []} math={math}>
-  <Hero />
-
-  {
-    shown.has("about") && (
-      <Section id="about" label={label("about")}>
-        {bioText.length > 0 && (
-          <div class="prose" set:html={block(bioText)} />
-        )}
-        {profile.interests.length > 0 && (
-          <div class="interests">
-            <h3 class="interests__title">Research interests</h3>
-            <ul class="interests__list">
-              {profile.interests.map((interest) => (
-                <li set:html={inline(interest)} />
-              ))}
-            </ul>
-          </div>
-        )}
-      </Section>
-    )
-  }
-
-  {
-    shown.has("news") && (
-      <Section id="news" label={label("news")}>
-        <ul class="timeline">
-          {recentNews.map((item) => (
-            <li>
-              <time datetime={item.date.toISOString().slice(0, 10)}>{formatMonth(item.date)}</time>
-              <p set:html={inline(item.text)} />
-            </li>
-          ))}
-        </ul>
-        {earlierNews.length > 0 && (
-          <details class="more">
-            <summary>
-              Earlier news
-              <Icon name="chevron" />
-            </summary>
-            <ul class="timeline">
-              {earlierNews.map((item) => (
+<Base math={math}>
+  <div class="layout">
+    <Panel />
+    <ThemeToggle />
+    <div class="content">
+      {
+        sections.length > 2 && (
+          <nav class="site-nav" aria-label="Sections">
+            <ul>
+              {sections.map((s) => (
                 <li>
-                  <time datetime={item.date.toISOString().slice(0, 10)}>{formatMonth(item.date)}</time>
-                  <p set:html={inline(item.text)} />
+                  <a href={`#${s.id}`}>{s.label}</a>
                 </li>
               ))}
             </ul>
-          </details>
-        )}
-      </Section>
-    )
-  }
-
-  {
-    shown.has("papers") && (
-      <Section id="papers" label={label("papers")}>
-        {publicationsByYear.map(([year, pubs]) => (
-          <div class="year-group">
-            <h3 class="year-group__year">{year}</h3>
-            {pubs.map((pub) => (
-              <Publication pub={pub} />
-            ))}
-          </div>
-        ))}
-      </Section>
-    )
-  }
-
-  {
-    shown.has("teaching") && (
-      <Section id="teaching" label={label("teaching")}>
-        <ul class="entries">
-          {teaching.map((t) => (
-            <li class="entry">
-              {t.term && <p class="entry__when">{t.term}</p>}
-              <div>
-                <p class="entry__title">{t.url ? <a href={t.url}>{t.course}</a> : t.course}</p>
-                <p class="entry__meta">
-                  {[t.role, t.institution].filter(Boolean).join(", ")}
-                  {t.instructor && <span class="entry__aside"> · Instructor: {t.instructor}</span>}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    )
-  }
-
-  {
-    shown.has("talks") && (
-      <Section id="talks" label={label("talks")}>
-        <ul class="entries">
-          {talks.map((t) => (
-            <li class="entry">
-              <p class="entry__when">
-                <time datetime={t.date.toISOString().slice(0, 10)}>{formatMonth(t.date)}</time>
-              </p>
-              <div>
-                <p class="entry__title" set:html={inline(t.title)} />
-                <p class="entry__meta">{[t.event, t.location].filter(Boolean).join(", ")}</p>
-                {t.links.length > 0 && (
-                  <div class="pub__actions">
-                    {t.links.map((link) => (
-                      <a href={link.url}>{link.label}</a>
+          </nav>
+        )
+      }
+      <main id="main">
+        {
+          shown.has("about") && (
+            <Section id="about" label={label("about")} quiet>
+              {bioText.length > 0 && (
+                <div class="prose" set:html={block(bioText)} />
+              )}
+              {profile.interests.length > 0 && (
+                <div class="row interests">
+                  <h3 class="row__key">Interests</h3>
+                  <ul class="interests__list">
+                    {profile.interests.map((interest) => (
+                      <li set:html={inline(interest)} />
                     ))}
-                  </div>
+                  </ul>
+                </div>
+              )}
+            </Section>
+          )
+        }
+
+        {
+          shown.has("news") && (
+            <Section id="news" label={label("news")}>
+              <ul>
+                {recentNews.map((item) => (
+                  <li class="row">
+                    <time class="row__key" datetime={item.date.toISOString().slice(0, 10)}>{formatMonth(item.date)}</time>
+                    <p set:html={inline(item.text)} />
+                  </li>
+                ))}
+              </ul>
+              {earlierNews.length > 0 && (
+                <details class="more">
+                  <summary>
+                    Earlier news
+                    <Icon name="chevron" />
+                  </summary>
+                  <ul>
+                    {earlierNews.map((item) => (
+                      <li class="row">
+                        <time class="row__key" datetime={item.date.toISOString().slice(0, 10)}>{formatMonth(item.date)}</time>
+                        <p set:html={inline(item.text)} />
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </Section>
+          )
+        }
+
+        {
+          shown.has("papers") && (
+            <Section id="papers" label={label("papers")}>
+              {publicationsByYear.flatMap(([, pubs]) => pubs).map((pub) => (
+                <Publication pub={pub} />
+              ))}
+            </Section>
+          )
+        }
+
+        {
+          shown.has("teaching") && (
+            <Section id="teaching" label={label("teaching")}>
+              <ul>
+                {teaching.map((t) => (
+                  <li class="row">
+                    <p class="row__key">{t.term}</p>
+                    <div>
+                      <p class="entry__title">{t.url ? <a href={t.url}>{t.course}</a> : t.course}</p>
+                      <p class="entry__meta">
+                        {[t.role, t.institution].filter(Boolean).join(", ")}
+                        {t.instructor && <span class="entry__aside"> · Instructor: {t.instructor}</span>}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )
+        }
+
+        {
+          shown.has("talks") && (
+            <Section id="talks" label={label("talks")}>
+              <ul>
+                {talks.map((t) => (
+                  <li class="row">
+                    <p class="row__key">
+                      <time datetime={t.date.toISOString().slice(0, 10)}>{formatMonth(t.date)}</time>
+                    </p>
+                    <div>
+                      <p class="entry__title" set:html={inline(t.title)} />
+                      <p class="entry__meta">{[t.event, t.location].filter(Boolean).join(", ")}</p>
+                      {t.links.length > 0 && (
+                        <div class="pub__actions">
+                          {t.links.map((link) => (
+                            <a href={link.url}>{link.label}</a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          )
+        }
+
+        {
+          shown.has("contact") && (
+            <Section id="contact" label={label("contact")}>
+              <div class="contact">
+                {profile.email && (
+                  <p class="contact__email">
+                    <a href="#contact" data-email={[...profile.email].reverse().join("")} data-email-text>
+                      {profile.email.replace("@", " [at] ").replaceAll(".", " [dot] ")}
+                    </a>
+                  </p>
+                )}
+                {profile.address.length > 0 && (
+                  <address class="contact__address">
+                    {profile.address.map((line) => (
+                      <span>{line}</span>
+                    ))}
+                  </address>
                 )}
               </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
-    )
-  }
-
-  {
-    shown.has("contact") && (
-      <Section id="contact" label={label("contact")}>
-        <div class="contact">
-          {profile.email && (
-            <p class="contact__email">
-              <a href="#contact" data-email={[...profile.email].reverse().join("")} data-email-text>
-                {profile.email.replace("@", " [at] ").replaceAll(".", " [dot] ")}
-              </a>
-            </p>
-          )}
-          {profile.address.length > 0 && (
-            <address class="contact__address">
-              {profile.address.map((line) => (
-                <span>{line}</span>
-              ))}
-            </address>
-          )}
-        </div>
-      </Section>
-    )
-  }
+            </Section>
+          )
+        }
+      </main>
+      <Footer />
+    </div>
+  </div>
 </Base>

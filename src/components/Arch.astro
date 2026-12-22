@@ -1,0 +1,38 @@
+---
+/**
+ * A cusped arch with a fine outline. Whatever is slotted in (the portrait, or
+ * nothing for an empty night sky) is seen through the opening.
+ */
+import { ARCH_HEIGHT, ARCH_WIDTH, archPath } from "../lib/arch";
+
+const GAP = 11; // distance between the opening and its outline
+const LINE = 1.5;
+const pad = GAP + LINE + 8;
+const path = archPath();
+// Generous drawing area, so the outline's sharp tip isn't cut off.
+const area = { x: -40, y: -60, width: ARCH_WIDTH + 80, height: ARCH_HEIGHT + 100 };
+---
+
+<div class="arch">
+  <svg
+    class="arch__outline"
+    viewBox={`${-pad} ${-pad} ${ARCH_WIDTH + 2 * pad} ${ARCH_HEIGHT + 2 * pad}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <clipPath id="arch-opening" clipPathUnits="objectBoundingBox">
+        <path d={archPath(1 / ARCH_WIDTH, 1 / ARCH_HEIGHT)}></path>
+      </clipPath>
+      {/* White stroke minus black stroke leaves a line exactly GAP away from the opening. */}
+      <mask id="arch-line" maskUnits="userSpaceOnUse" {...area}>
+        <path d={path} fill="none" stroke="#fff" stroke-width={2 * (GAP + LINE)} stroke-miterlimit="10"></path>
+        <path d={path} fill="#000" stroke="#000" stroke-width={2 * GAP} stroke-miterlimit="10"></path>
+      </mask>
+    </defs>
+    <rect {...area} mask="url(#arch-line)"></rect>
+  </svg>
+  <div class="arch__opening" style="clip-path: url(#arch-opening)">
+    <slot />
+  </div>
+</div>

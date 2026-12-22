@@ -13,18 +13,16 @@ const id = `pub-${pub.year}-${slugify(pub.title)}`;
 const coauthors = pub.authors.filter((author) => !isMe(author));
 const n = coauthors.length;
 const separator = (i: number) => (i === 0 ? "" : n === 2 ? " and " : i === n - 1 ? ", and " : ", ");
-const kicker = pub.venue ?? { preprint: "Preprint", thesis: "Thesis", manuscript: "Manuscript" }[pub.type as string];
+const venue = pub.venue ?? { preprint: "Preprint", thesis: "Thesis", manuscript: "Manuscript" }[pub.type as string];
+const showYear = !venue?.includes(String(pub.year));
 ---
 
-<article class="pub" id={id}>
-  {
-    (kicker || pub.award) && (
-      <p class="pub__kicker">
-        {kicker && <span class:list={["pub__venue", { "pub__venue--muted": pub.type === "preprint" }]}>{kicker}</span>}
-        {pub.award && <span class="pub__award">{pub.award}</span>}
-      </p>
-    )
-  }
+<article class="row pub" id={id}>
+  <p class="row__key">
+    {venue && <span class:list={["pub__venue", { "pub__venue--quiet": pub.type === "preprint" }]}>{venue}</span>}
+    {showYear && <span>{pub.year}</span>}
+  </p>
+  <div class="pub__body">
   <h3 class="pub__title" set:html={inline(pub.title)} />
   {
     n > 0 && (
@@ -39,6 +37,7 @@ const kicker = pub.venue ?? { preprint: "Preprint", thesis: "Thesis", manuscript
       </p>
     )
   }
+  {pub.award && <p class="pub__award">{pub.award}</p>}
   {pub.venue_full && <p class="pub__where" set:html={inline(pub.venue_full)} />}
   {pub.note && <p class="pub__note" set:html={inline(pub.note)} />}
   {
@@ -74,4 +73,5 @@ const kicker = pub.venue ?? { preprint: "Preprint", thesis: "Thesis", manuscript
       </div>
     )
   }
+  </div>
 </article>
