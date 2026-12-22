@@ -2,7 +2,6 @@
 /** The night panel: portrait, name, affiliation and profile links. */
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import Arch from "./Arch.astro";
 import Icon, { type IconName } from "./Icon.astro";
 import { profile } from "../lib/data";
 
@@ -39,17 +38,17 @@ const { department, institution } = profile;
 <header class="panel">
   {
     photo && (
-      <Arch>
+      <div class="panel__photo">
         <Image
           src={photo}
           alt={`Portrait of ${profile.name}`}
-          widths={[320, 480, 656]}
-          sizes="(max-width: 900px) 15rem, 24rem"
+          widths={[640, 960, 1228]}
+          sizes="(max-width: 900px) 110vw, 64vw"
           quality="high"
           loading="eager"
           fetchpriority="high"
         />
-      </Arch>
+      </div>
     )
   }
   <div class="panel__text">

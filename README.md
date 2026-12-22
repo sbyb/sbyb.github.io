@@ -23,10 +23,12 @@ example at the top.
 
 - **Math:** titles, abstracts, news and the bio support LaTeX math, e.g.
   `$\mathsf{AC}^0[p]$`. It is typeset at build time with KaTeX.
-- **Photo:** put a portrait (4:5, at least 650 px wide) in `src/assets/`, e.g.
-  `src/assets/profile.jpg`, and set `photo: profile.jpg`. It is shown inside the
-  arch, whose top narrows to a point, so leave some room above the head. It is
-  resized and converted to modern formats automatically.
+- **Photo:** put a photo (landscape, at least 1200 px wide) in `src/assets/`,
+  e.g. `src/assets/profile.jpg`, and set `photo: profile.jpg`. It fills the top
+  of the panel and fades out at the bottom. The sides are cropped to fit, so for
+  a new photo adjust `object-position` under "Portrait" in
+  `src/styles/global.css`. It is resized and converted to modern formats
+  automatically.
 - **CV and other files:** anything in `public/` is served as-is. Put your CV at
   `public/cv.pdf` and set `cv: /cv.pdf`; slides can go in `public/slides/`.
 - **Publications:** list your name in `authors` exactly as in `profile.yaml`
@@ -70,7 +72,6 @@ deployment**, set **Source** to **GitHub Actions**.
   with the name is always night; the reading side is light or dark. All colors
   are CSS variables at the top of `src/styles/global.css`. Dark mode follows the
   visitor's system setting, with a toggle that remembers their choice.
-- The arch around the portrait is drawn in `src/lib/arch.ts`.
 - Typefaces: [Marcellus](https://fonts.google.com/specimen/Marcellus) (name,
   headings, paper titles) and [Alegreya Sans](https://fonts.google.com/specimen/Alegreya+Sans)
   (text), both self-hosted and preloaded, with metric-matched fallbacks so the
@@ -86,9 +87,9 @@ deployment**, set **Source** to **GitHub Actions**.
 src/
   data/          your content (edit these)
   assets/        your photo
-  components/    Panel, Arch, Section, Publication, ThemeToggle, Icon, Footer
+  components/    Panel, Section, Publication, ThemeToggle, Icon, Footer
   layouts/       Base.astro (page shell, meta tags, fonts)
-  lib/           content loading/validation, Markdown + math rendering, arch shape
+  lib/           content loading/validation, Markdown + math rendering
   pages/         index.astro (home), 404.astro
   scripts/       dark mode, BibTeX/abstract toggles, spam-safe email
   styles/        global.css

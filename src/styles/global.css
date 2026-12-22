@@ -188,13 +188,10 @@ main {
   --accent: var(--sandstone);
   position: sticky;
   top: 0;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: clamp(1.75rem, 4.5svh, 3rem);
+  display: flex;
+  flex-direction: column;
   align-self: start;
   min-height: 100svh;
-  padding: 3rem 2rem 2rem; /* the arch's tip rises above its box */
   background: linear-gradient(var(--night-1), var(--night-2) 62%, var(--night-3));
   color: var(--moonlight);
   text-align: center;
@@ -202,6 +199,15 @@ main {
 
 .panel--full {
   position: static;
+}
+
+.panel__text {
+  padding: 1rem 1.5rem clamp(2rem, 6svh, 4rem);
+}
+
+/* Without a photo (and on the 404 page), center the text. */
+.panel__text:only-child {
+  margin-block: auto;
 }
 
 .panel__name {
@@ -240,46 +246,36 @@ main {
   padding-block: 0.35rem;
 }
 
-/* ---------- Arch ---------- */
+/* ---------- Portrait ---------- */
 
-.arch {
+/* Fills whatever height the text leaves, and fades into the panel below. */
+.panel__photo {
   position: relative;
-  height: max(11rem, min(48svh, 100svh - 23.5rem, 33rem));
-  aspect-ratio: 320 / 400;
-}
-
-.arch__outline {
-  position: absolute;
-  top: calc(-20.5% * 100 / 400);
-  left: calc(-20.5% * 100 / 320);
-  width: calc(100% + 41% * 100 / 320);
-  overflow: visible;
-  fill: var(--sandstone);
-}
-
-.arch__opening {
-  width: 100%;
-  height: 100%;
+  flex: 1 1 0;
+  min-height: 13rem;
+  max-height: 52vw;
   overflow: hidden;
-  background: linear-gradient(#122a4c, #35547a);
+  mask-image: linear-gradient(#000 58%, rgb(0 0 0 / 0.72) 72%, rgb(0 0 0 / 0.25) 88%, transparent);
 }
 
-.arch__opening img {
+.panel__photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 57% 30%; /* keeps the person centered; adjust for another photo */
 }
 
 /* The scene comes up like light at the end of the blue hour. */
 @media (prefers-reduced-motion: no-preference) {
-  .arch__opening img {
+  .panel__photo img {
     animation: dawn 1.6s var(--ease) both;
   }
 
   @keyframes dawn {
     from {
       filter: brightness(0.35);
-      transform: scale(1.05);
     }
   }
 }
@@ -582,19 +578,22 @@ main {
   .panel:not(.panel--full) {
     position: static;
     min-height: 0;
-    padding: 3.25rem 1.25rem 2.5rem;
   }
 
-  .panel:not(.panel--full) .arch {
-    height: min(58svh, 21.5rem);
+  .panel__photo {
+    flex: none;
+    height: min(94vw, 62svh, 34rem);
+    min-height: 15rem;
+    max-height: none;
   }
 
-  .theme-toggle {
-    color: var(--haze);
+  .panel__text {
+    padding: 0.75rem 1.25rem 2.5rem;
   }
 
+  .theme-toggle,
   .theme-toggle:hover {
-    background: rgb(255 255 255 / 0.1);
+    background: rgb(13 27 56 / 0.72); /* legible over the photo */
     color: var(--moonlight);
   }
 
